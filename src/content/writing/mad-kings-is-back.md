@@ -1,7 +1,7 @@
 ---
 title: "MAD Kings is back. Here's what we actually are now."
 date: 2026-06-09
-description: "We started as a growth-marketing agency in 2015. We're relaunching as a technical GTM studio that builds go-to-market engines you own. Here's why, and what changed."
+description: "We started as a growth-marketing agency in 2016. We're relaunching as a technical GTM studio that builds go-to-market engines you own. Here's why, and what changed."
 archive: false
 draft: false
 author: "JC"
@@ -11,7 +11,7 @@ We went quiet for a while. The brand kept pulling leads anyway — on a website 
 
 ## What we were.
 
-MAD Kings started in 2015 as a growth-marketing agency. We ran the workshops, hosted the Growth Campfire meetups, built a growth academy, and ran full-funnel experimentation for clients from Microsoft to Belgian scale-ups. We grew to 16 people and tripled revenue in 2018. We built a framework — the Growth Marketing Canvas — that's since been downloaded more than 56,000 times. It was a good run.
+MAD Kings started in 2016 as a growth-marketing agency. We ran the workshops, hosted the Growth Campfire meetups, built a growth academy, and ran full-funnel experimentation for clients from Microsoft to Belgian scale-ups. We grew to 16 people and tripled revenue in 2018. We built a framework — the Growth Marketing Canvas — that's since been downloaded more than 56,000 times. It was a good run.
 
 ## Why "growth marketing" doesn't cut it anymore.
 
@@ -19,7 +19,7 @@ The label aged badly. "Growth hacking" came to mean Facebook ads and startup par
 
 ## But most "GTM" today is half a funnel.
 
-Here's our gripe. The current GTM wave is mostly cold outbound — Clay, Apollo, enrichment, AI SDRs, bolted onto HubSpot. Top of the funnel, automated, at volume. It's genuinely useful. It's also a third of the job. Acquisition without activation, retention, and referral is just a faster way to fill a leaky bucket. We've spent eleven years on the *whole* funnel, and we're not about to pretend the bottom half stopped mattering.
+Here's our gripe. The current GTM wave is mostly cold outbound — Clay, Apollo, enrichment, AI SDRs, bolted onto HubSpot. Top of the funnel, automated, at volume. It's genuinely useful. It's also a third of the job. Acquisition without activation, retention, and referral is just a faster way to fill a leaky bucket. We've spent ten years on the *whole* funnel, and we're not about to pretend the bottom half stopped mattering.
 
 ## And most of it locks you in.
 

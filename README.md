@@ -45,7 +45,7 @@ by the `archive` / `archiveYear` frontmatter.
 ## Brand & identity
 
 - **Logo:** the real MAD Kings mark — the low-poly **lion + "MAD Kings" wordmark** lockup
-  (`src/assets/mk-logo-horizontal.png`, from the presskit). Favicon is a simplified lion head.
+  (`src/assets/mk-logo-horizontal.png`, from the presskit). Favicon is the real lion mark (cropped from the presskit), on a rounded ink tile.
 - **Header:** white, ink text, orange accents — the orange lion reads cleanly. Mobile drawer stays dark.
 - **Tone:** **light-dominant** — heroes and most sections are warm bone/paper; ink (`#181410`) is
   used only as occasional accent blocks (some closing CTAs, the Canvas panel, the footer) for rhythm.

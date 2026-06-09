@@ -16,7 +16,7 @@ export const SITE = {
   // PNG (not SVG) for broad social-platform support; 1200×630.
   ogImage: '/og/default.png',
   legal: 'The MAD Company sprl · VAT BE 0640.811.001',
-  copyright: '© 2015–2026 MAD Kings',
+  copyright: '© 2016–2026 MAD Kings',
   canvasUrl: 'https://growthmarketingcanvas.com',
   // {{ TODO: JC }} — direct PDF link for the Canvas, if a deep link exists.
   canvasPdfUrl: 'https://growthmarketingcanvas.com',

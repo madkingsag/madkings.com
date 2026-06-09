@@ -1,0 +1,86 @@
+---
+import { SITE, LOCATION, SOCIAL } from '../lib/site';
+import Logo from './Logo.astro';
+
+const footerNav = [
+  { href: '/services', label: 'Services' },
+  { href: '/approach', label: 'Approach' },
+  { href: '/stack', label: 'The Open GTM Stack' },
+  { href: '/work', label: 'Work' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<footer class="on-ink border-t border-[var(--color-ink-line)]">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
+    <div>
+      <Logo class="h-7" />
+      <p class="mt-4 max-w-xs text-[var(--color-bone-muted)]">
+        Technical GTM studio.<br />Go-to-market engines you own.
+      </p>
+      <a
+        href={SITE.canvasUrl}
+        class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-orange-soft)] hover:text-[var(--color-orange)]"
+      >
+        Download the Growth Marketing Canvas
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="label-mono text-[var(--color-bone-muted)]">Site</h2>
+      <ul class="mt-4 space-y-2">
+        {footerNav.map((item) => (
+          <li>
+            <a href={item.href} class="text-[var(--color-bone-fg)] hover:text-[var(--color-orange-soft)]">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="label-mono text-[var(--color-bone-muted)]">Contact</h2>
+      <ul class="mt-4 space-y-3 text-[var(--color-bone-fg)]">
+        <li>
+          <a class="font-[var(--font-mono)] text-sm hover:text-[var(--color-orange-soft)]" href={`mailto:${SITE.email}`}>
+            {SITE.email}
+          </a>
+        </li>
+        <li class="text-sm text-[var(--color-bone-muted)]">{LOCATION}</li>
+      </ul>
+
+      <h2 class="label-mono mt-7 text-[var(--color-bone-muted)]">Follow</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        {SOCIAL.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              class="text-sm text-[var(--color-bone-fg)] hover:text-[var(--color-orange-soft)]"
+              rel="me noopener"
+              target="_blank"
+            >
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-[var(--color-ink-line)]">
+    <div class="wrap flex flex-col gap-3 py-6 text-xs text-[var(--color-bone-muted)] md:flex-row md:items-center md:justify-between">
+      <p>{SITE.legal}</p>
+      <p class="hidden lg:block">Built and hosted on our own open stack. Of course it is.</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="/terms" class="hover:text-[var(--color-orange-soft)]">Terms &amp; Privacy</a>
+        <a href={SITE.legalPdf} class="hover:text-[var(--color-orange-soft)]" target="_blank" rel="noopener">
+          Conditions générales (PDF)
+        </a>
+        <span>{SITE.copyright}</span>
+      </div>
+    </div>
+  </div>
+</footer>

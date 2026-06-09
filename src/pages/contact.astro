@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import ContactForm from '../components/ContactForm.tsx';
+import { SITE, LOCATION, SOCIAL } from '../lib/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Tell us what you're selling and where it's stuck. We read every message and reply within one business day. If we're a fit, we'll book a 20-minute call."
+>
+  <section class="on-paper section relative overflow-hidden">
+    <div class="absolute inset-0 blueprint opacity-70" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <Eyebrow>Contact</Eyebrow>
+      <h1 class="mt-4 max-w-3xl text-4xl text-[var(--color-ink-fg)]">Let's talk</h1>
+      <p class="mt-5 max-w-2xl text-lg text-[var(--color-ink-muted)]">
+        Tell us what you're selling and where it's stuck. We read every message and reply within one
+        business day. If we're a fit, we'll book a 20-minute call. If we're not, we'll tell you — and
+        usually point you somewhere better.
+      </p>
+    </div>
+  </section>
+
+  <section class="on-bone section">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.4fr_0.8fr]">
+      <!-- Qualifying intake form -->
+      <div>
+        <div class="rounded-[var(--radius-lg)] border border-[var(--color-ink)]/12 bg-[var(--color-paper)] p-6 md:p-8">
+          <ContactForm client:load email={SITE.email} />
+        </div>
+        <p class="mt-5 text-[var(--color-ink-muted)]">
+          Prefer the framework first?
+          <a class="font-semibold text-[var(--accent-text)] underline underline-offset-2" href={SITE.canvasUrl}>Download the Growth Marketing Canvas →</a>
+        </p>
+      </div>
+
+      <!-- Direct contact block -->
+      <aside class="h-fit rounded-[var(--radius-lg)] border border-[var(--color-slate)]/25 bg-[var(--color-slate-tint)] p-6">
+        <Eyebrow num="↗">Direct</Eyebrow>
+        <dl class="mt-5 space-y-4">
+          <div>
+            <dt class="label-mono text-[var(--color-slate)]">Email</dt>
+            <dd class="mt-1">
+              <a class="font-[var(--font-mono)] text-[var(--color-ink-fg)] hover:text-[var(--accent-text)]" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt class="label-mono text-[var(--color-slate)]">Where</dt>
+            <dd class="mt-1 text-[var(--color-ink-fg)]">{LOCATION}</dd>
+          </div>
+        </dl>
+
+        <hr class="my-5 border-[var(--color-slate)]/20" />
+        <h2 class="label-mono text-[var(--color-slate)]">Follow</h2>
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+          {SOCIAL.map((s) => (
+            <li>
+              <a href={s.href} class="text-sm text-[var(--color-ink-fg)] hover:text-[var(--accent-text)]" rel="me noopener" target="_blank">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+
+        <hr class="my-5 border-[var(--color-slate)]/20" />
+        <p class="text-sm text-[var(--color-ink-muted)]">{SITE.legal}</p>
+        <p class="mt-2 text-sm text-[var(--color-ink-muted)]">We work with clients across Europe and beyond.</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

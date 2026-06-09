@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import jc from '../assets/jc.png';
+
+// "Who's behind this" — light touch (JC decision 2026-06). JC fronts the brand;
+// even a passive site converts better with a real human on it.
+interface Props { variant?: 'card' | 'inline' }
+const { variant = 'card' } = Astro.props;
+---
+
+{variant === 'card' ? (
+  <div class="flex flex-col gap-5 rounded-[var(--radius-lg)] border border-[var(--color-ink)]/12 bg-[var(--color-paper)] p-6 sm:flex-row sm:items-center">
+    <Image
+      src={jc}
+      alt="Jean-Christophe Cuvelier, founder of MAD Kings"
+      width={120}
+      height={120}
+      densities={[1, 2]}
+      class="h-24 w-24 shrink-0 rounded-[var(--radius-md)] object-cover sm:h-28 sm:w-28"
+    />
+    <div>
+      <p class="label-mono text-[var(--accent-text)]">Who's behind this</p>
+      <p class="mt-2 font-semibold text-[var(--color-ink-fg)]">Jean-Christophe Cuvelier</p>
+      <p class="mt-1 text-[var(--color-ink-muted)]">
+        Founder. Fronts the Growth Marketing Canvas, runs the funnels, takes the intro calls. You'll
+        be talking to a person who's done this since 2015 — not an account manager.
+      </p>
+    </div>
+  </div>
+) : (
+  <div class="flex items-center gap-3">
+    <Image
+      src={jc}
+      alt="Jean-Christophe Cuvelier, founder of MAD Kings"
+      width={48}
+      height={48}
+      densities={[1, 2]}
+      class="h-12 w-12 shrink-0 rounded-full object-cover"
+    />
+    <div class="text-sm">
+      <p class="font-semibold text-[var(--color-ink-fg)]">Jean-Christophe Cuvelier</p>
+      <p class="text-[var(--color-ink-muted)]">Founder · MAD Kings</p>
+    </div>
+  </div>
+)}

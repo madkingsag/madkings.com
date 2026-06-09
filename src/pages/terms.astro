@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { SITE } from '../lib/site';
+
+const updated = 'June 2026';
+---
+
+<BaseLayout
+  title="Terms & Privacy"
+  description="Terms of service and privacy policy for MAD Kings (The MAD Company sprl). European-hosted, privacy-first, no vendor lock-in."
+  noindex
+>
+  <section class="on-paper section relative overflow-hidden">
+    <div class="absolute inset-0 blueprint opacity-70" aria-hidden="true"></div>
+    <div class="wrap-narrow relative">
+      <Eyebrow>Legal</Eyebrow>
+      <h1 class="mt-4 text-4xl text-[var(--color-ink-fg)]">Terms &amp; Privacy</h1>
+      <p class="mt-5 text-lg text-[var(--color-ink-muted)]">
+        The plain-English terms for using this website, and how we handle data. The binding
+        client-services contract is our
+        <a class="text-[var(--color-slate)] underline underline-offset-2 hover:text-[var(--accent-text)]" href={SITE.legalPdf} target="_blank" rel="noopener">Conditions générales de services (PDF, FR)</a>.
+      </p>
+      <p class="mt-2 text-sm text-[var(--color-ink-muted)]">Last updated: {updated}</p>
+    </div>
+  </section>
+
+  <section class="on-bone section">
+    <div class="wrap-narrow prose text-[var(--color-ink-fg)]">
+      <h2>Who we are</h2>
+      <p>
+        This website (<code>madkings.com</code>) is operated by <strong>The MAD Company sprl</strong>,
+        trading as <strong>MAD Kings</strong>, registered in Belgium under VAT
+        <strong>BE&nbsp;0640.811.001</strong>, based in Brussels. You can reach us at
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <h2>Terms of use</h2>
+
+      <h3>1. Agreement</h3>
+      <p>
+        By accessing this website you agree to be bound by these terms, all applicable laws and
+        regulations, and you accept responsibility for compliance with any applicable local laws. If
+        you don't agree, please don't use the site. The site's content, design and marks are
+        protected by copyright and trademark.
+      </p>
+
+      <h3>2. Use licence</h3>
+      <p>
+        We grant you a limited, temporary licence to view and download materials on this site for
+        personal, non-commercial use. Under this licence you may not:
+      </p>
+      <ul>
+        <li>modify or copy the materials;</li>
+        <li>use them for any commercial purpose or public display;</li>
+        <li>attempt to reverse-engineer any software on the site;</li>
+        <li>remove any copyright or proprietary notices;</li>
+        <li>transfer the materials to anyone else or mirror them on another server.</li>
+      </ul>
+      <p>
+        This licence ends automatically if you breach any of these restrictions, and may be ended by
+        us at any time. On termination, please destroy any downloaded copies.
+      </p>
+
+      <h3>3. Disclaimer</h3>
+      <p>
+        The materials on this site are provided "as is". We make no warranties, express or implied,
+        and disclaim all other warranties including, without limitation, implied warranties of
+        merchantability, fitness for a particular purpose, or non-infringement. We don't warrant the
+        accuracy or reliability of the materials or of any sites linked to this one.
+      </p>
+
+      <h3>4. Limitation of liability</h3>
+      <p>
+        To the extent permitted by law, MAD Kings and its suppliers will not be liable for any
+        damages (including, without limitation, loss of data or profit, or business interruption)
+        arising from the use of, or inability to use, the materials on this site — even if we've been
+        notified of the possibility. Some jurisdictions don't allow certain limitations, so these may
+        not apply to you.
+      </p>
+
+      <h3>5. Accuracy &amp; revisions</h3>
+      <p>
+        The materials on this site may include technical, typographical or photographic errors. We
+        don't warrant that any material is accurate, complete or current, and we may change content
+        at any time without notice. We don't, however, commit to keeping it updated.
+      </p>
+
+      <h3>6. Links</h3>
+      <p>
+        We haven't reviewed every site linked from here and aren't responsible for their contents. A
+        link doesn't imply endorsement. You access third-party sites at your own risk.
+      </p>
+
+      <h3>7. Changes to these terms</h3>
+      <p>
+        We may revise these terms at any time without notice. By using the site you agree to be bound
+        by the version then in force.
+      </p>
+
+      <h3>8. Governing law</h3>
+      <p>
+        These terms are governed by Belgian law, and any disputes fall under the jurisdiction of the
+        courts of Brussels, Belgium.
+      </p>
+
+      <h2>Privacy policy</h2>
+      <p>
+        Your privacy matters — and it's consistent with what we sell. We build go-to-market stacks
+        that keep data in Europe and out of vendor black boxes, and we run this site the same way.
+      </p>
+
+      <h3>What we collect</h3>
+      <ul>
+        <li>
+          <strong>Analytics.</strong> We use <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>,
+          a privacy-first, cookieless analytics tool. It doesn't track you across sites, doesn't sell
+          your data, and collects only aggregate, anonymised usage (page views, country, referrer).
+          No personal profiles, no advertising pixels.
+        </li>
+        <li>
+          <strong>Contact form.</strong> If you fill in the contact form, we receive what you submit
+          (name, work email, company, and your answers) for the sole purpose of replying and
+          assessing fit. We don't sell it, and we don't add you to a marketing list without consent.
+        </li>
+      </ul>
+
+      <h3>How we handle it</h3>
+      <ul>
+        <li>We collect personal data only for purposes we identify, by lawful and fair means.</li>
+        <li>We use it only for those purposes, unless you consent to something else.</li>
+        <li>We keep it only as long as needed, and apply reasonable safeguards against loss, theft, and unauthorised access.</li>
+        <li>We aim to keep it accurate, relevant and current.</li>
+      </ul>
+
+      <h3>Your rights (GDPR)</h3>
+      <p>
+        As this is operated from the EU, you have the right to access, correct, export, or delete
+        your personal data, and to object to or restrict its processing. To exercise any of these,
+        email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll respond within a
+        reasonable period.
+      </p>
+
+      <p>
+        We may update this policy from time to time. Material changes will be reflected in the "last
+        updated" date above.
+      </p>
+
+      <hr />
+      <p class="text-sm text-[var(--color-ink-muted)]">
+        {SITE.legal} · The binding client-services contract remains the
+        <a href={SITE.legalPdf} target="_blank" rel="noopener">Conditions générales de services (PDF, FR)</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

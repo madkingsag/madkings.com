@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FunnelAAARRR from '../components/FunnelAAARRR.astro';
+import CanvasCTA from '../components/CanvasCTA.astro';
+import LogoStrip from '../components/LogoStrip.astro';
+import { SITE } from '../lib/site';
+
+const diffRows = [
+  { axis: 'Scope', them: 'Outbound / top-of-funnel only', us: 'Full funnel — Awareness → Referral' },
+  { axis: 'Stack', them: 'Rent you HubSpot / Clay / Marketo', us: 'Build you an open stack you own outright' },
+  { axis: 'Data', them: 'Lives in their platforms', us: 'Lives in your warehouse, on your infrastructure' },
+  { axis: 'Exit', them: "You're stuck", us: 'You keep everything, documented' },
+  { axis: 'AI', them: '"AI transformation" (puff)', us: 'Specific, measurable use cases — we tell you which model runs where' },
+];
+---
+
+<BaseLayout
+  title="Technical GTM Studio"
+  pageTitle="MAD Kings · Technical GTM Studio — Go-to-market engines you own"
+  description={SITE.description}
+>
+  <!-- Hero (light) -->
+  <section class="on-paper relative overflow-hidden">
+    <div class="absolute inset-0 blueprint opacity-70" aria-hidden="true"></div>
+    <div class="wrap relative py-20 md:py-28">
+      <Eyebrow>Technical GTM studio</Eyebrow>
+      <h1 class="mt-5 max-w-4xl text-4xl text-[var(--color-ink-fg)]">
+        Go-to-market engines you own.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-[var(--color-ink-fg)]">
+        MAD Kings is a technical GTM studio. We design, build, and run the whole go-to-market motion
+        — strategy, data, automation, and the tooling underneath it — then hand you the keys. No
+        rented stack. No black boxes. No vendor lock-in.
+      </p>
+      <p class="mt-5 max-w-2xl text-[var(--color-ink-muted)]">
+        Most "GTM" shops wire up cold outbound and call it a system. We engineer the full funnel —
+        from awareness through retention and referral — on infrastructure you keep when we walk away.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href="/contact" variant="primary">Book a 20-min intro call</Button>
+        <Button href={SITE.canvasUrl} variant="secondary">Download the Growth Marketing Canvas</Button>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="relative border-t border-[var(--color-ink)]/10 bg-[var(--color-bone-soft)]/70">
+      <div class="wrap py-5">
+        <p class="text-sm text-[var(--color-ink-muted)]">
+          The methodology behind us has been downloaded
+          <strong class="font-[var(--font-mono)] text-[var(--accent-text)]">56,000+</strong> times
+          and used by <strong class="font-[var(--font-mono)] text-[var(--accent-text)]">2,000+</strong>
+          companies. We've done this since 2015 — for teams like Microsoft and Lampiris — long before
+          anyone called it "GTM."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The problem (light) -->
+  <section class="on-bone section">
+    <div class="wrap grid gap-10 md:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <Eyebrow num="01">The problem</Eyebrow>
+        <h2 class="mt-4 text-3xl">Most agencies' business model is your lock-in.</h2>
+      </div>
+      <div class="space-y-4 text-lg text-[var(--color-ink-muted)]">
+        <p>
+          Here's the uncomfortable part nobody says out loud. The standard go-to-market shop makes
+          its money three ways: reselling you HubSpot, Marketo, Klaviyo, or Clay; controlling your ad
+          accounts; and skimming margin on the tool setup. The longer you can't leave, the better
+          their business. Their incentives are quietly opposed to yours.
+        </p>
+        <p>
+          When the engagement ends, you're left renting a stack you don't understand, with your data
+          living inside someone else's platform, and a bill that grows with every contact you add.
+        </p>
+        <p class="font-semibold text-[var(--color-ink-fg)]">
+          We think that's backwards. So we built the opposite.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three offers (paper) -->
+  <section class="on-paper section">
+    <div class="wrap">
+      <Eyebrow num="02">What we do</Eyebrow>
+      <h2 class="mt-4 text-3xl">Three ways in.</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <ServiceCard num="①" title="GTM Audit & Roadmap" cta="Learn more" ctaHref="/services#audit">
+          Fixed price, 4–6 weeks. We run your funnel through the Growth Marketing Canvas, find where
+          it actually leaks, and hand back a prioritised roadmap and a stack recommendation. No
+          strings, no delivery commitment. The fastest way to find out if we're useful.
+        </ServiceCard>
+        <ServiceCard num="②" title="GTM Stack Deployment" cta="Learn more" ctaHref="/services#deployment">
+          We design and deploy a go-to-market engine you own — analytics, lifecycle, experimentation,
+          automation, the data layer that ties it together. Built on open tools, hosted on European
+          infrastructure, documented so your team runs it without us. When we leave, you keep
+          everything.
+        </ServiceCard>
+        <ServiceCard num="③" title="Fractional GTM Lead" cta="Learn more" ctaHref="/services#fractional">
+          A senior GTM operator embedded in your team part-time, with a delivery network behind them.
+          Strategy <em>and</em> hands on keyboards. For founders who need the thinking and the
+          execution but don't need — or can't yet afford — a full in-house team.
+        </ServiceCard>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we're different (dark) -->
+  <section class="on-ink section">
+    <div class="wrap">
+      <Eyebrow num="03">How we're different</Eyebrow>
+      <h2 class="mt-4 text-3xl">Full funnel. Owned stack. No theatre.</h2>
+      <p class="mt-4 max-w-2xl text-[var(--color-bone-fg)]">
+        We don't sell you a campaign. We build you a system — and we measure all six stages of the
+        journey, not just the top.
+      </p>
+
+      <div class="mt-8">
+        <FunnelAAARRR />
+      </div>
+
+      <!-- Differentiator table -->
+      <div class="mt-10 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-ink-line)]">
+        <table class="w-full border-collapse text-left">
+          <caption class="sr-only">How most GTM shops compare to MAD Kings</caption>
+          <thead>
+            <tr class="bg-[var(--color-ink-soft)]">
+              <th scope="col" class="label-mono px-4 py-3 text-[var(--color-bone-muted)]"></th>
+              <th scope="col" class="label-mono px-4 py-3 text-[var(--color-bone-muted)]">What most GTM shops do</th>
+              <th scope="col" class="label-mono px-4 py-3 text-[var(--color-orange-soft)]">What we do</th>
+            </tr>
+          </thead>
+          <tbody>
+            {diffRows.map((row) => (
+              <tr class="border-t border-[var(--color-ink-line)]">
+                <th scope="row" class="px-4 py-3 align-top font-semibold text-[var(--color-paper)]">{row.axis}</th>
+                <td class="px-4 py-3 align-top text-[var(--color-bone-muted)]">{row.them}</td>
+                <td class="px-4 py-3 align-top text-[var(--color-bone-fg)]">{row.us}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-8">
+        <Button href="/approach" variant="ghost">See exactly how we work →</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof (light) -->
+  <section class="on-bone section">
+    <div class="wrap grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <Eyebrow num="04">Proof</Eyebrow>
+        <h2 class="mt-4 text-3xl">Not our first funnel.</h2>
+        <div class="mt-5 space-y-4 text-lg text-[var(--color-ink-muted)]">
+          <p>
+            We started MAD Kings in 2015, scaled to 16 people, tripled revenue in 2018, and ran
+            full-funnel experimentation for clients across Belgium and beyond — back when the industry
+            still called it "growth hacking." The methodology we built, the Growth Marketing Canvas™,
+            has since been downloaded 56,000+ times.
+          </p>
+          <p class="font-semibold text-[var(--color-ink-fg)]">
+            We're relaunching smaller and sharper. Same obsession with the funnel. Better tools.
+          </p>
+        </div>
+        <div class="mt-7">
+          <Button href="/work" variant="secondary">Read the work →</Button>
+        </div>
+      </div>
+      <div class="flex flex-col justify-center gap-4 rounded-[var(--radius-lg)] border border-[var(--color-ink)]/12 bg-[var(--color-paper)] p-6">
+        <span class="label-mono text-[var(--color-ink-muted)]">Worked with</span>
+        <LogoStrip />
+      </div>
+    </div>
+  </section>
+
+  <!-- Canvas soft CTA (dark) -->
+  <CanvasCTA variant="panel" />
+
+  <!-- Footer CTA (light) -->
+  <section class="on-bone-soft section">
+    <div class="wrap-narrow text-center">
+      <Eyebrow class="justify-center">Let's talk</Eyebrow>
+      <h2 class="mt-4 text-3xl">Tell us what you're selling and where it's stuck.</h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-[var(--color-ink-muted)]">
+        A 20-minute call. We'll tell you straight whether we can help and how — or point you somewhere
+        better if we can't.
+      </p>
+      <div class="mt-7 flex justify-center">
+        <Button href="/contact" variant="primary">Book an intro call</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

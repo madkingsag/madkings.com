@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import FunnelAAARRR from '../components/FunnelAAARRR.astro';
+import FounderNote from '../components/FounderNote.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title="Approach"
+  description="Our thesis: assumptions are dead. The Growth Marketing Canvas, the full AAARRR funnel, owning your stack, the un-puffy version of AI, and sovereignty by default."
+>
+  <section class="on-paper section relative overflow-hidden">
+    <div class="absolute inset-0 blueprint opacity-70" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <Eyebrow>Approach</Eyebrow>
+      <h1 class="mt-4 max-w-3xl text-4xl text-[var(--color-ink-fg)]">How we work</h1>
+      <p class="mt-5 max-w-2xl text-lg text-[var(--color-ink-muted)]">
+        We have one belief that shapes everything:
+        <strong class="text-[var(--accent-text)]">assumptions are dead.</strong> You don't grow
+        by being clever in a meeting room. You grow by finding where your funnel leaks, running the
+        smallest experiment that could fix it, measuring honestly, and doing it again — faster than
+        your competitors. Everything below is in service of that.
+      </p>
+    </div>
+  </section>
+
+  <!-- Canvas -->
+  <section class="on-bone section">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="01">The method</Eyebrow>
+        <h2 class="mt-4 text-3xl">The Growth Marketing Canvas™</h2>
+      </div>
+      <div class="space-y-4 text-lg text-[var(--color-ink-muted)]">
+        <p>
+          Every engagement starts here. The Canvas is a single-page framework we built to do one
+          thing: turn an infinite list of "we could try…" into a focused, testable plan your whole
+          team agrees on.
+        </p>
+        <p>
+          It works by mapping your funnel, exposing the bottlenecks, and forcing a hard question at
+          each stage — <em>what's the one metric that matters here, and what's the cheapest experiment
+          that could move it?</em> Marketing, product, sales, and success all feed in, so the plan
+          reflects the whole business, not one department's pet ideas.
+        </p>
+        <p>
+          It's been downloaded 56,000+ times and used by 2,000+ companies. It's free. You can
+          <a class="text-[var(--color-slate)] underline underline-offset-2 hover:text-[var(--accent-text)]" href={SITE.canvasUrl}>run it yourself</a>
+          — or have us run it with you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AAARRR -->
+  <section class="on-paper section">
+    <div class="wrap">
+      <Eyebrow num="02">The funnel</Eyebrow>
+      <h2 class="mt-4 text-3xl">The AAARRR funnel</h2>
+      <p class="mt-4 max-w-3xl text-lg text-[var(--color-ink-muted)]">
+        We optimise the whole customer journey, not just the part that's fashionable this year. The
+        current "GTM engineering" wave is mostly obsessed with the top of the funnel — cold outbound,
+        enrichment, AI SDRs. That's fine as far as it goes. It just isn't the whole job. We work all
+        six stages:
+      </p>
+      <div class="mt-8">
+        <FunnelAAARRR detailed />
+      </div>
+      <p class="mt-6 max-w-3xl text-[var(--color-ink-muted)]">
+        A shop that only does stage 1 will sell you "more leads." We'll ask whether more leads is even
+        your problem. Often it isn't.
+      </p>
+    </div>
+  </section>
+
+  <!-- Own your stack -->
+  <section class="on-ink section">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="03">The principle</Eyebrow>
+        <h2 class="mt-4 text-3xl">Own your stack</h2>
+      </div>
+      <div class="space-y-4 text-lg text-[var(--color-bone-fg)]">
+        <p>This is the principle underneath every build, and it's where we differ most.</p>
+        <p>
+          The standard go-to-market stack is a set of rented platforms — HubSpot, Marketo, Klaviyo,
+          Clay, Segment — that hold your data, charge you more as you grow, and become the thing you
+          can't leave. We build the opposite: an open stack, on infrastructure you control, that does
+          the same jobs and stays yours.
+        </p>
+        <p>
+          Open tools have caught up. There is a credible, well-supported open-source or fairly-priced
+          alternative for nearly every box in the rented stack — CRM, marketing automation, email at
+          scale, the customer-data layer, analytics, experimentation, orchestration. We've mapped the
+          whole thing.
+        </p>
+        <p class="font-semibold text-[var(--color-paper)]">
+          This isn't ideology. It's arithmetic and leverage: lower total cost over time, no
+          per-contact tax, your data in your warehouse, and the freedom to change anything without
+          asking permission.
+        </p>
+        <div class="pt-2">
+          <Button href="/stack" variant="ghost">See The Open GTM Stack →</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="on-bone section">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="04">AI</Eyebrow>
+        <h2 class="mt-4 text-3xl">AI, the un-puffy version</h2>
+      </div>
+      <div class="space-y-4 text-lg text-[var(--color-ink-muted)]">
+        <p>
+          Everyone's selling "AI transformation." We're allergic to it. Here's exactly how AI shows
+          up in our work — three layers, all concrete:
+        </p>
+        <ol class="space-y-3">
+          <li class="flex gap-3"><span class="label-mono shrink-0 pt-1 text-[var(--accent-text)]">01</span> <span><strong class="text-[var(--color-ink-fg)]">We use it internally</strong> — to analyse your data, generate experiment hypotheses, draft creative variants, and watch your funnels. We'll tell you precisely what we use, which model, and where it runs.</span></li>
+          <li class="flex gap-3"><span class="label-mono shrink-0 pt-1 text-[var(--accent-text)]">02</span> <span><strong class="text-[var(--color-ink-fg)]">We deploy it in your stack</strong> for specific, measurable use cases: lead scoring, content localisation, support deflection, retention prediction. ROI you can point at — not a vibe.</span></li>
+          <li class="flex gap-3"><span class="label-mono shrink-0 pt-1 text-[var(--accent-text)]">03</span> <span><strong class="text-[var(--color-ink-fg)]">We're explicit about the trade-offs.</strong> European-hosted models (Mistral and friends) where data sensitivity demands it; OpenAI or Anthropic where they genuinely win and the data allows. We'll always tell you which, and why.</span></li>
+        </ol>
+        <p>
+          Most teams are stuck at one of two extremes: "ChatGPT everything" or "we can't touch AI
+          because GDPR." We're the shop that navigates the actual trade-off, technically.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sovereignty -->
+  <section class="on-paper section">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="05">Sovereignty</Eyebrow>
+        <h2 class="mt-4 text-3xl">European-first, sovereign by default</h2>
+      </div>
+      <div class="space-y-4 text-lg text-[var(--color-ink-muted)]">
+        <p>
+          Because we build on open tools and host on European infrastructure, sovereignty comes mostly
+          for free. Your data stays in Europe. Your stack runs on infrastructure subject to European
+          law. You're not exposed to a vendor's pricing whims or a foreign jurisdiction's reach.
+        </p>
+        <p>
+          We don't lead with this, because most teams don't shop for sovereignty — they shop for
+          pipeline and margin. But when it matters to you (and increasingly it does), it's already
+          handled. We'll always be transparent about what runs where.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage -->
+  <section class="on-ink section">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="06">Heritage</Eyebrow>
+        <h2 class="mt-4 text-3xl">Where we came from</h2>
+      </div>
+      <div class="space-y-4 text-lg text-[var(--color-bone-fg)]">
+        <p>
+          We won't pretend we're new. MAD Kings started in 2015 as a growth-marketing agency —
+          workshops, the Growth Campfire meetup series, a growth academy, full-funnel experimentation
+          for real clients. We grew to 16 people and tripled revenue in 2018. The Decathlon teardown
+          we published is still read today.
+        </p>
+        <p>
+          "Growth marketing" as a label has aged. The work hasn't. We've simply caught up to what the
+          discipline became — technical, full-funnel, AI-native — and dropped the parts that were
+          always hype. Eleven years of running funnels is the reason we can build yours properly.
+        </p>
+        <div class="pt-2">
+          <FounderNote variant="card" />
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <Button href="/work" variant="ghost">See the work →</Button>
+          <Button href="/contact" variant="primary">Book an intro call →</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

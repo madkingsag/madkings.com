@@ -1,0 +1,30 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'ghost-dark';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { href, variant = 'primary', class: cls, ...rest } = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-[var(--radius-xs)] px-5 py-3 text-sm font-semibold transition-colors';
+
+const variants: Record<string, string> = {
+  primary:
+    'bg-[var(--color-orange)] text-[var(--color-paper)] hover:bg-[var(--color-orange-soft)]',
+  // For light sections: outlined ink
+  secondary:
+    'border border-[var(--color-ink)]/25 text-[var(--color-ink-fg)] hover:border-[var(--color-orange)] hover:text-[var(--color-orange)]',
+  // For dark sections: outlined bone
+  ghost:
+    'border border-[var(--color-ink-line)] text-[var(--color-bone-fg)] hover:border-[var(--color-orange)] hover:text-[var(--color-orange-soft)]',
+  'ghost-dark':
+    'border border-[var(--color-ink)]/20 text-[var(--color-ink-muted)] hover:border-[var(--color-orange)] hover:text-[var(--color-orange)]',
+};
+---
+
+<a href={href} class:list={[base, variants[variant], cls]} {...rest}>
+  <slot />
+</a>

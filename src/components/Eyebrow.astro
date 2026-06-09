@@ -1,0 +1,10 @@
+---
+// Mono section eyebrow — the recurring "label" motif. Optionally numbered.
+interface Props { num?: string; class?: string }
+const { num, class: cls } = Astro.props;
+---
+<p class:list={['label-mono flex items-center gap-2 text-[var(--accent-text)]', cls]}>
+  {num && <span aria-hidden="true" class="text-[var(--color-slate)]">{num}</span>}
+  <span class="h-px w-6 bg-current opacity-50" aria-hidden="true"></span>
+  <slot />
+</p>

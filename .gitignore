@@ -1,0 +1,118 @@
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+
+# Astro
+.astro/
+
+# Node
+node_modules/
+jspm_packages/
+.npm
+.yarn/
+.yarn-integrity
+.pnp.*
+.eslintcache
+.parcel-cache
+.cache/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.vercel
+.netlify
+
+# Build output
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+*.egg
+.ipynb_checkpoints/
+
+# Ruby
+*.gem
+.bundle/
+vendor/bundle/
+
+# Java / Gradle / Maven
+*.class
+target/
+.gradle/
+
+# Go
+*.exe
+*.test
+*.out
+
+# Rust
+target/
+Cargo.lock
+
+# Databases / archives
+*.sqlite
+*.sqlite3
+*.db
+
+# Misc
+tmp/
+temp/
+*.bak
+*.orig

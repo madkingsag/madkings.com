@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/mk-logo-horizontal.png';
+
+// Official MAD Kings lockup: the low-poly lion + "MAD Kings" wordmark (Sansation),
+// orange on transparent — from the presskit. Replaces the old crown placeholder.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<Image
+  src={logo}
+  alt="MAD Kings"
+  height={32}
+  densities={[1, 2, 3]}
+  class:list={['w-auto', cls]}
+  loading="eager"
+/>

@@ -1,0 +1,33 @@
+---
+// The AAARRR funnel as a static motif. Numbered markers ARE appropriate here —
+// it's a genuine ordered sequence, so order carries meaning (TASK §4).
+// Used on Home (compact) and Approach (with descriptions).
+interface Stage { letter: string; name: string; note: string }
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+
+const stages: Stage[] = [
+  { letter: 'A', name: 'Awareness', note: 'Get the right people to notice you.' },
+  { letter: 'A', name: 'Acquisition', note: 'Turn attention into leads worth having.' },
+  { letter: 'A', name: 'Activation', note: 'Make the first experience land.' },
+  { letter: 'R', name: 'Retention', note: 'Build the habit. Keep them.' },
+  { letter: 'R', name: 'Revenue', note: 'Tune CAC and LTV for margin, not vanity.' },
+  { letter: 'R', name: 'Referral', note: 'Turn customers into your cheapest channel.' },
+];
+---
+
+<ol class:list={['grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-slate)]/25', detailed ? 'sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6']} aria-label="The six AAARRR funnel stages, in order">
+  {stages.map((s, i) => (
+    <li class="relative flex flex-col gap-1 bg-[var(--color-slate-tint)] p-4">
+      <div class="flex items-center gap-2">
+        <span
+          class="label-mono flex h-6 w-6 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-slate)] text-[var(--color-paper)]"
+          aria-hidden="true"
+        >{i + 1}</span>
+        <span class="font-[var(--font-mono)] text-lg font-semibold text-[var(--color-slate)]" aria-hidden="true">{s.letter}</span>
+      </div>
+      <span class="mt-1 font-semibold text-[var(--color-ink-fg)]">{s.name}</span>
+      {detailed && <span class="text-sm text-[var(--color-ink-muted)]">{s.note}</span>}
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,90 @@
+---
+import { SITE, SOCIAL } from '../lib/site';
+
+interface Props {
+  title?: string;
+  /** Full <title>. If omitted, built as "{title} — {suffix}". */
+  pageTitle?: string;
+  description?: string;
+  /** Path-relative or absolute canonical. Defaults to the current URL. */
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD objects to inject (Article, FAQPage, etc.). */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  pageTitle,
+  description = SITE.description,
+  canonical,
+  ogType = 'website',
+  ogImage = SITE.ogImage,
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const fullTitle =
+  pageTitle ?? (title ? `${title} — ${SITE.titleSuffix}` : SITE.titleSuffix);
+
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, SITE.url).href;
+const ogImageURL = new URL(ogImage, SITE.url).href;
+
+// Site-wide Organization + LocalBusiness (Brussels base; phones removed per JC).
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#org`,
+      name: SITE.name,
+      url: SITE.url,
+      description: SITE.description,
+      email: SITE.email,
+      slogan: 'Go-to-market engines you own.',
+      sameAs: [SITE.canvasUrl, ...SOCIAL.map((s) => s.href)],
+    },
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${SITE.url}/#brussels`,
+      parentOrganization: { '@id': `${SITE.url}/#org` },
+      name: 'MAD Kings',
+      url: SITE.url,
+      email: SITE.email,
+      address: { '@type': 'PostalAddress', addressLocality: 'Brussels', addressCountry: 'BE' },
+      areaServed: 'Europe',
+    },
+  ],
+};
+
+const allLd = [orgLd, ...jsonLd];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={ogImageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="en_GB" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+{allLd.map((obj) => (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(obj)} />
+))}

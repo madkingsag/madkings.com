@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title="Services"
+  description="Three productised GTM offers: a fixed-price audit, an owned stack deployment, and a fractional GTM lead. Deliberately few. Each one a real, scoped piece of work."
+>
+  <section class="on-paper section relative overflow-hidden">
+    <div class="absolute inset-0 blueprint opacity-70" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <Eyebrow>Services</Eyebrow>
+      <h1 class="mt-4 max-w-3xl text-4xl text-[var(--color-ink-fg)]">What we do</h1>
+      <p class="mt-5 max-w-2xl text-lg text-[var(--color-ink-muted)]">
+        Three offers, deliberately few. Each one is a real, scoped piece of work — not an
+        open-ended retainer designed to never end. They stack: most clients start with an audit,
+        some go on to a build, a few keep us on fractionally.
+      </p>
+    </div>
+  </section>
+
+  <!-- ① Audit -->
+  <section id="audit" class="on-bone section scroll-mt-20">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="①">GTM Audit & Roadmap</Eyebrow>
+        <h2 class="mt-4 text-3xl">Find the leak before you spend a euro fixing it.</h2>
+      </div>
+      <div class="space-y-5 text-[var(--color-ink-muted)]">
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">What it is.</strong> A fixed-price, 4–6 week
+          diagnostic of your entire go-to-market motion. We run your funnel through the Growth
+          Marketing Canvas™, dig into your data, map every stage from awareness to referral, and find
+          where you're actually losing people and money. You walk away with a prioritised roadmap, a
+          qualified backlog of experiments, and a concrete recommendation for the stack that would
+          support them.
+        </p>
+        <div>
+          <p class="font-semibold text-[var(--color-ink-fg)]">What you get.</p>
+          <ul class="mt-2 space-y-2">
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> A funnel teardown across all six AAARRR stages, grounded in your real numbers</li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> A ranked backlog of experiments — scored by impact, confidence, and effort</li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> A 12-month growth roadmap your team can run with or without us</li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> A stack recommendation: what to keep, kill, build — and what each tool costs</li>
+          </ul>
+        </div>
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">What it costs.</strong> Fixed price, quoted after
+          a scoping call. No surprises, no delivery lock-in. If the roadmap is all you need, take it
+          and go — with our blessing.
+        </p>
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">Best for.</strong> Founders and marketing leaders
+          who suspect their funnel is leaking but can't see where, or who've been quoted a fortune for
+          a "transformation" and want a second opinion from someone technical.
+        </p>
+        <div class="pt-2">
+          <Button href="/contact" variant="secondary">Book a scoping call</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② Deployment -->
+  <section id="deployment" class="on-paper section scroll-mt-20">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="②">GTM Stack Deployment</Eyebrow>
+        <h2 class="mt-4 text-3xl">A go-to-market engine you own outright.</h2>
+      </div>
+      <div class="space-y-5 text-[var(--color-ink-muted)]">
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">What it is.</strong> We design and build the
+          technical infrastructure behind your go-to-market: web and product analytics, the
+          customer-data layer, lifecycle and email, experimentation, and the automation that wires it
+          all together. We build it on open, well-supported tools, host it on European infrastructure,
+          and document it so your team operates it confidently. When the project ends, it's yours —
+          code, data, configuration, and all.
+        </p>
+        <div>
+          <p class="font-semibold text-[var(--color-ink-fg)]">
+            What we deploy <span class="font-normal text-[var(--color-ink-muted)]">(illustrative — final picks depend on your situation; see <a class="text-[var(--color-slate)] underline underline-offset-2 hover:text-[var(--accent-text)]" href="/stack">The Open GTM Stack</a>):</span>
+          </p>
+          <ul class="mt-2 space-y-2">
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> <span><strong class="text-[var(--color-ink-fg)]">Analytics</strong> that doesn't sell your visitors' data</span></li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> <span><strong class="text-[var(--color-ink-fg)]">A customer-data layer</strong> in <em>your</em> warehouse, not a vendor's</span></li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> <span><strong class="text-[var(--color-ink-fg)]">Lifecycle & email</strong> that sends to your whole list without per-contact pricing</span></li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> <span><strong class="text-[var(--color-ink-fg)]">Experimentation</strong> so you can actually test, not guess</span></li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> <span><strong class="text-[var(--color-ink-fg)]">Automation & orchestration</strong> connecting the pieces — and, where it earns its place, AI for lead scoring, localisation, or retention prediction</span></li>
+          </ul>
+        </div>
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">Why owned beats rented.</strong> No per-contact
+          pricing that punishes you for growing. No data held hostage in a platform you can't export.
+          No "the integration broke and only the vendor can fix it." And no margin skimmed on tools you
+          could have run yourself. You pay us to build it well — once — not to rent it back to you
+          forever.
+        </p>
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">How it's built.</strong> MAD Kings designs and
+          orchestrates. The engineering is delivered by our build partner; the infrastructure runs on
+          European hosting by default. You get senior thinking <em>and</em> production-grade
+          implementation, not one without the other.
+        </p>
+        <div class="pt-2">
+          <Button href="/contact" variant="secondary">Talk through a build</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ Fractional -->
+  <section id="fractional" class="on-bone section scroll-mt-20">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="③">Fractional GTM Lead</Eyebrow>
+        <h2 class="mt-4 text-3xl">Senior GTM brain, embedded, with hands behind it.</h2>
+      </div>
+      <div class="space-y-5 text-[var(--color-ink-muted)]">
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">What it is.</strong> A senior MAD Kings operator
+          works inside your team part-time — owning the GTM strategy and the experiment cadence —
+          backed by a delivery network that executes. Think of it as the "dedicated Growth Lead" model
+          we ran in 2018, rebuilt for 2026: the lead does the thinking and steering; the network does
+          the building, the CRO, the performance work, the automation.
+        </p>
+        <div>
+          <p class="font-semibold text-[var(--color-ink-fg)]">What it covers.</p>
+          <ul class="mt-2 space-y-2">
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> GTM strategy and quarterly planning, run off the Canvas</li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> A live experiment backlog and a real testing rhythm</li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> Hands-on delivery through our freelance network — CRO, automation, analytics, performance</li>
+            <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> Honest reporting on what's working, what's not, and what we're killing</li>
+          </ul>
+        </div>
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">What it costs.</strong> Monthly retainer, scoped
+          to the days per week you need. Designed to flex down as your in-house team grows — we're not
+          trying to become permanent furniture.
+        </p>
+        <p>
+          <strong class="text-[var(--color-ink-fg)]">Best for.</strong> Funded startups and scale-ups
+          who need GTM leadership now but aren't ready to hire a full-time VP and a team underneath
+          them.
+        </p>
+        <div class="pt-2">
+          <Button href="/contact" variant="secondary">Check availability</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="on-ink section">
+    <div class="wrap-narrow text-center">
+      <h2 class="text-3xl">Not sure which one?</h2>
+      <p class="mx-auto mt-4 max-w-xl text-[var(--color-bone-fg)]">
+        Start with a 20-minute call. We'll figure out whether you need a diagnosis, a build, or a
+        steady hand — and we'll tell you if the answer is "none of the above, here's what to do
+        instead."
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button href="/contact" variant="primary">Book an intro call</Button>
+        <Button href={SITE.canvasUrl} variant="ghost">Or download the Canvas first →</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

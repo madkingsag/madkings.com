@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const fresh = posts.filter((p) => !p.data.archive);
+const archived = posts.filter((p) => p.data.archive);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout
+  title="Writing"
+  description="We run our own go-to-market on our own stack, and we publish what we learn — the experiments, the stack decisions, the teardowns."
+>
+  <section class="on-bone section">
+    <div class="wrap">
+      <Eyebrow>Writing</Eyebrow>
+      <h1 class="mt-4 max-w-3xl text-4xl">Writing</h1>
+      <p class="mt-5 max-w-2xl text-lg text-[var(--color-ink-muted)]">
+        We run our own go-to-market on our own stack, and we publish what we learn — the
+        experiments, the stack decisions, the teardowns. No content calendar, no SEO sludge. If it
+        isn't something we'd want to read, we don't write it.
+      </p>
+    </div>
+  </section>
+
+  <section class="on-paper section">
+    <div class="wrap">
+      <ul class="grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-ink)]/12 bg-[var(--color-ink)]/12">
+        {fresh.map((post) => (
+          <li class="bg-[var(--color-paper)]">
+            <a href={`/writing/${post.id}`} class="group flex flex-col gap-2 p-6 transition-colors hover:bg-[var(--color-orange-tint)] md:flex-row md:items-baseline md:gap-6">
+              <time datetime={post.data.date.toISOString()} class="label-mono shrink-0 text-[var(--color-ink-muted)] md:w-40">
+                {fmt(post.data.date)}
+              </time>
+              <div>
+                <h2 class="text-xl text-[var(--color-ink-fg)] group-hover:text-[var(--accent-text)]">
+                  {post.data.title}
+                </h2>
+                <p class="mt-1 text-[var(--color-ink-muted)]">{post.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {archived.length > 0 && (
+        <div class="mt-14">
+          <Eyebrow num="↩">From the archive</Eyebrow>
+          <p class="mt-3 max-w-2xl text-[var(--color-ink-muted)]">
+            Older posts that still hold up. Written years ago — re-published as-is, lightly framed.
+          </p>
+          <ul class="mt-6 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-slate)]/25 bg-[var(--color-slate)]/15">
+            {archived.map((post) => (
+              <li class="bg-[var(--color-bone)]">
+                <a href={`/writing/${post.id}`} class="group flex flex-col gap-2 p-6 transition-colors hover:bg-[var(--color-slate-tint)] md:flex-row md:items-baseline md:gap-6">
+                  <span class="label-mono shrink-0 text-[var(--color-slate)] md:w-40">
+                    Archive · {post.data.archiveYear ?? post.data.date.getFullYear()}
+                  </span>
+                  <div>
+                    <h2 class="text-xl text-[var(--color-ink-fg)] group-hover:text-[var(--color-slate)]">
+                      {post.data.title}
+                    </h2>
+                    <p class="mt-1 text-[var(--color-ink-muted)]">{post.data.description}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

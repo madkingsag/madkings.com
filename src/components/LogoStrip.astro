@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+
+// Client logos recovered from the 2018 live-site media library (JC decision 2026-06).
+// These are low-res (40px tall) originals — fine for a strip, replace with crisp
+// vector versions when available. JPG logos (Lampiris, DHBE) carry a white bg.
+import microsoft from '../assets/clients/microsoft.png';
+import lampiris from '../assets/clients/lampiris.jpg';
+import lalibre from '../assets/clients/lalibre.png';
+import dhbe from '../assets/clients/dhbe.jpg';
+import continents from '../assets/clients/continents-insolites.png';
+import giacomini from '../assets/clients/giacomini.png';
+import formyfit from '../assets/clients/formyfit.png';
+import energreen from '../assets/clients/energreen.png';
+import mmc from '../assets/clients/mmc.png';
+import doomoo from '../assets/clients/doomoo.png';
+import ael from '../assets/clients/ael.png';
+
+const logos = [
+  { src: microsoft, alt: 'Microsoft' },
+  { src: lampiris, alt: 'Lampiris' },
+  { src: lalibre, alt: 'La Libre' },
+  { src: dhbe, alt: 'DH' },
+  { src: continents, alt: 'Continents Insolites' },
+  { src: giacomini, alt: 'Giacomini' },
+  { src: formyfit, alt: 'FormyFit' },
+  { src: energreen, alt: 'Energreen' },
+  { src: mmc, alt: 'MMC' },
+  { src: doomoo, alt: 'Doomoo' },
+  { src: ael, alt: 'AE-L' },
+];
+
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap items-center gap-x-7 gap-y-5', cls]} aria-label="Clients we've worked with">
+  {logos.map((logo) => (
+    <li>
+      <Image
+        src={logo.src}
+        alt={logo.alt}
+        height={28}
+        densities={[1, 2, 3]}
+        class="h-7 w-auto opacity-70 transition-opacity hover:opacity-100"
+        loading="lazy"
+      />
+    </li>
+  ))}
+</ul>

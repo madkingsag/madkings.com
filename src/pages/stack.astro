@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import StackSchematic from '../components/StackSchematic.tsx';
+import { SITE } from '../lib/site';
+
+// FAQPage schema from the "who maintains it" + trade-offs Q&As (TASK §5).
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'But who maintains an open GTM stack?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We document everything and train your team, so day-to-day operation does not need us. Where you want a hands-off arrangement, the stack runs on managed European hosting and we (or your team) maintain it on a defined basis — no mystery, no lock-in. These are mature, widely-used tools with real communities behind them, run in production by tens of thousands of teams.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What does an owned stack cost versus renting?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The rented stack is a monthly bill that grows with your success — more contacts, seats, and sends. The owned stack is a build cost once plus modest flat hosting. The crossover usually arrives faster than people expect, and after it the gap widens every month you grow. More importantly: the data is yours, the exit is free, and nobody skims margin on the setup.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is open source always the right choice?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. The owned stack is a different cost, not a free one: you trade predictable rising rent for an upfront build and ownership. Some rented platforms have slicker onboarding or a feature an open tool does not match yet. We will tell you when renting genuinely wins for a given box. The point is that you should decide what you depend on with the full picture — not get defaulted into a cage.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="The Open GTM Stack"
+  description="Everything the rented stack does — HubSpot, Marketo, Klaviyo, Segment, Clay — rebuilt on open tools you own, hosted in Europe. An illustrative reference architecture."
+  jsonLd={[faqLd]}
+>
+  <section class="on-paper section relative overflow-hidden">
+    <div class="absolute inset-0 blueprint opacity-70" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <Eyebrow>Cornerstone · reference architecture</Eyebrow>
+      <h1 class="mt-4 max-w-3xl text-4xl text-[var(--color-ink-fg)]">The Open GTM Stack</h1>
+      <p class="mt-5 max-w-3xl text-lg text-[var(--color-ink-fg)]">
+        Everything the rented stack does — HubSpot, Marketo, Klaviyo, Segment, Clay — rebuilt on open
+        tools you own, hosted in Europe. This is the kind of engine we deploy. The exact picks depend
+        on your situation; the principles don't.
+      </p>
+      <p class="mt-4 max-w-3xl text-[var(--color-ink-muted)]">
+        Every box in the standard go-to-market stack now has a credible open or fairly-priced
+        alternative. Below is the reference architecture we work from — what each layer does, the open
+        tool we reach for first, what it replaces, and roughly what it saves. Treat it as our opinion,
+        not gospel: on a real project we'll choose based on your scale, your team, and your constraints.
+      </p>
+    </div>
+  </section>
+
+  <!-- The signature schematic (light, so it's the visual centrepiece) -->
+  <section class="on-bone section">
+    <div class="wrap">
+      <Eyebrow num="→">The map</Eyebrow>
+      <h2 class="mt-4 text-3xl">What replaces what.</h2>
+      <p class="mt-4 max-w-2xl text-[var(--color-ink-muted)]">
+        Each layer: the open tool you own, replacing the rented tool you used to pay for. The
+        orange edge marks what's yours.
+      </p>
+      <div class="mt-8">
+        <StackSchematic client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost -->
+  <section class="on-paper section">
+    <div class="wrap-narrow">
+      <Eyebrow num="$">The arithmetic</Eyebrow>
+      <h2 class="mt-4 text-3xl">What it costs you vs renting</h2>
+      <div class="mt-5 space-y-4 text-lg text-[var(--color-ink-muted)]">
+        <p>
+          We won't put fake numbers on your situation. But the shape is consistent: the rented stack
+          is a monthly bill that <em>grows with your success</em> — more contacts, more seats, more
+          sends, more money. The owned stack is a build cost (once) plus modest hosting (flat). The
+          crossover usually arrives faster than people expect, and after it, the gap widens every
+          month you grow.
+        </p>
+        <p class="font-semibold text-[var(--color-ink-fg)]">
+          More importantly: the data is yours, the exit is free, and nobody is skimming margin on the
+          setup.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (light) -->
+  <section class="on-bone section">
+    <div class="wrap-narrow">
+      <Eyebrow num="?">The objections</Eyebrow>
+      <h2 class="mt-4 text-3xl">"But who maintains it?"</h2>
+      <p class="mt-4 text-[var(--color-ink-muted)]">Fair question — it's the real objection. Three answers:</p>
+      <ol class="mt-5 space-y-3">
+        <li class="flex gap-3"><span class="label-mono shrink-0 pt-1 text-[var(--accent-text)]">01</span> <span class="text-[var(--color-ink-fg)]">We document everything and train your team, so day-to-day operation doesn't need us.</span></li>
+        <li class="flex gap-3"><span class="label-mono shrink-0 pt-1 text-[var(--accent-text)]">02</span> <span class="text-[var(--color-ink-fg)]">Where you want a hands-off arrangement, the stack runs on managed European hosting and we (or your team) maintain it on a defined basis — no mystery, no lock-in.</span></li>
+        <li class="flex gap-3"><span class="label-mono shrink-0 pt-1 text-[var(--accent-text)]">03</span> <span class="text-[var(--color-ink-fg)]">These are mature, widely-used tools with real communities behind them — not someone's weekend project. Tens of thousands of teams run them in production.</span></li>
+      </ol>
+
+      <h3 class="mt-10 text-xl">The honest trade-offs</h3>
+      <p class="mt-3 text-[var(--color-ink-muted)]">
+        We'd rather you trust us than oversell. The owned stack isn't free of cost — it's a different
+        cost. You trade a predictable rising rent for an upfront build and ownership. Some rented
+        platforms have slicker onboarding or a specific feature an open tool doesn't match yet. We'll
+        tell you when renting genuinely wins for a given box — sometimes it does, and we'll say so. The
+        point isn't open-source purity. The point is that <em>you</em> should decide what you depend
+        on, with the full picture — not get defaulted into a cage.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/contact" variant="primary">Have us map your stack →</Button>
+        <Button href={SITE.canvasUrl} variant="secondary">Download the Canvas →</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

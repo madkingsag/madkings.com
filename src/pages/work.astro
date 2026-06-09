@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import LogoStrip from '../components/LogoStrip.astro';
+---
+
+<BaseLayout
+  title="Work"
+  description="Running funnels since 2015 — for global names and Belgian scale-ups alike. The track record, the Decathlon teardown, and the proof while we rebuild the case-study library."
+>
+  <section class="on-paper section relative overflow-hidden">
+    <div class="absolute inset-0 blueprint opacity-70" aria-hidden="true"></div>
+    <div class="wrap relative">
+      <Eyebrow>Work</Eyebrow>
+      <h1 class="mt-4 max-w-3xl text-4xl text-[var(--color-ink-fg)]">The work</h1>
+      <p class="mt-5 max-w-2xl text-lg text-[var(--color-ink-muted)]">
+        We've been running funnels since 2015 — for global names and Belgian scale-ups alike. We're
+        rebuilding our case-study library as we re-emerge; here's the track record and the proof while
+        we do.
+      </p>
+    </div>
+  </section>
+
+  <!-- Track record -->
+  <section class="on-bone section">
+    <div class="wrap">
+      <Eyebrow num="01">Track record</Eyebrow>
+      <div class="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-ink)]/12 bg-[var(--color-ink)]/12 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { stat: '2015', label: 'Founded' },
+          { stat: '16', label: 'People at peak' },
+          { stat: '3×', label: 'Revenue tripled in 2018' },
+          { stat: '56,000+', label: 'Canvas downloads' },
+        ].map((m) => (
+          <div class="bg-[var(--color-paper)] p-6">
+            <p class="font-[var(--font-mono)] text-3xl font-bold text-[var(--color-orange)]">{m.stat}</p>
+            <p class="mt-1 text-sm text-[var(--color-ink-muted)]">{m.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <ul class="mt-8 space-y-2 text-lg text-[var(--color-ink-muted)]">
+        <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> Full-funnel growth work for clients including <strong class="text-[var(--color-ink-fg)]">Microsoft</strong> and <strong class="text-[var(--color-ink-fg)]">Lampiris</strong>.</li>
+        <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> <strong class="text-[var(--color-ink-fg)]">The Growth Marketing Canvas™</strong> — our methodology — downloaded <strong class="text-[var(--color-ink-fg)]">56,000+</strong> times, used by <strong class="text-[var(--color-ink-fg)]">2,000+</strong> companies.</li>
+        <li class="flex gap-2"><span class="text-[var(--color-orange)]">→</span> Ran the <strong class="text-[var(--color-ink-fg)]">Growth Campfire</strong> meetup series and a growth academy out of Brussels.</li>
+      </ul>
+
+      <div class="mt-10 rounded-[var(--radius-lg)] border border-[var(--color-ink)]/12 bg-[var(--color-paper)] p-6">
+        <span class="label-mono text-[var(--color-ink-muted)]">Clients</span>
+        <LogoStrip class="mt-4 gap-x-9 gap-y-6" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Decathlon teardown -->
+  <section class="on-paper section">
+    <div class="wrap grid gap-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <Eyebrow num="02">Free sample</Eyebrow>
+        <h2 class="mt-4 text-3xl">The Decathlon teardown</h2>
+      </div>
+      <div class="space-y-4 text-lg text-[var(--color-ink-muted)]">
+        <p>
+          Back in 2019 we pulled apart Decathlon's growth machine — without access to their data —
+          purely to show how we think about a funnel. It's still one of the most-read things we've
+          published, and the method holds up. It's the clearest free sample of how we'd look at
+          <em>your</em> business.
+        </p>
+        <div>
+          <Button href="/writing/decathlon-teardown" variant="secondary">Read the Decathlon teardown →</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies: deliberately hidden for launch (JC decision 2026-06).
+       Re-introduce when a past client permits naming real numbers — never fabricate. -->
+
+  <!-- Closing -->
+  <section class="on-ink section">
+    <div class="wrap-narrow text-center">
+      <h2 class="text-3xl">Want proof on your own funnel?</h2>
+      <p class="mx-auto mt-4 max-w-xl text-[var(--color-bone-fg)]">
+        A GTM Audit is a fixed-price, 4–6 week teardown of <em>your</em> go-to-market — the Decathlon
+        treatment, but for you, with your data.
+      </p>
+      <div class="mt-7 flex justify-center">
+        <Button href="/contact" variant="primary">Start with an audit</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
